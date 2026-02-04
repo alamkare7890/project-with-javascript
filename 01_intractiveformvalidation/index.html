@@ -1,0 +1,275 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="UTF-8"> 
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="src/output.css" rel="stylesheet">
+</head>
+<body class="flex items-center justify-center h-screen gap-4">
+    <form action="" id="loginForm" onsubmit="themeFormFunction(); return false;" class="login_form">
+        <div class="login_form_box">
+            <div class="form_group">
+                <label for="name" id="name">Name</label>
+                <input type="text" id="name" name="name">
+                <span class="error_message" id="nameError"></span>
+            </div>
+            <div class="form_group">
+                <label for="email" id="email">Email</label>
+                <input type="email" id="email" name="email">
+                <span class="error_message" id="emailError"></span>
+            </div>
+            <div class="form_group">
+                <label for="phone" id="phone">Phone</label>
+                <input type="tel" id="phone" name="phone">
+                <span class="error_message" id="phoneError"></span>
+            </div>
+            <div class="form_group">
+                <label for="address" id="address">Address</label>
+                <input type="text" id="address" name="address">
+                <span class="error_message" id="addressError"></span>
+            </div>
+            <div class="form_group">
+                <label for="city" id="city">City</label>
+                <input type="text" id="city" name="city">
+                <span class="error_message" id="cityError"></span>
+            </div>
+            <div class="form_group form_group_columns">
+                <div class="form_group form_group_col">
+                    <label for="state" id="state">State</label>
+                    <input type="text" id="state" name="state" >
+                    <span class="error_message" id="stateError"></span>
+                </div>
+                <div class="form_group form_group_col">
+                    <label for="zip" id="zip">Zip Code</label>
+                    <input type="text" id="zip" name="zip" >
+                    <span class="error_message" id="zipError"></span>
+                </div>                
+            </div>
+            <div class="form_group form_group_checkers">
+                <label for="gender" id="gender">Gender</label>
+                <input type="radio" id="male" name="gender" value="male" ><label for="male">Male</label>
+                <input type="radio" id="female" name="gender" value="female" ><label for="female">Female</label>
+                <span class="error_message" id="genderError"></span>
+            </div>
+            <div class="form_group">
+                <label for="message" id="message">Message</label>
+                <textarea id="message" name="message" ></textarea>
+                <span class="error_message" id="messageError"></span>
+            </div>
+            <div class="form_button_group">
+                <input type="submit" value="Submit" >
+            </div>
+        </div>
+    </form>
+
+    <form action="" id="loginFormPassword"  class="login_form">
+        <div class="login_form_box">
+            <div class="form_group">
+                <label for="password">Password</label>
+                <div class="relative">
+                    <input type="password" id="password" name="password">
+                    <a href="javascript:void(0);" class="eye_open">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 256 256"><path fill="currentColor" d="M245.48 125.57c-.34-.78-8.66-19.23-27.24-37.81C201 70.54 171.38 50 128 50S55 70.54 37.76 87.76c-18.58 18.58-26.9 37-27.24 37.81a6 6 0 0 0 0 4.88c.34.77 8.66 19.22 27.24 37.8C55 185.47 84.62 206 128 206s73-20.53 90.24-37.75c18.58-18.58 26.9-37 27.24-37.8a6 6 0 0 0 0-4.88M128 194c-31.38 0-58.78-11.42-81.45-33.93A134.8 134.8 0 0 1 22.69 128a134.6 134.6 0 0 1 23.86-32.06C69.22 73.42 96.62 62 128 62s58.78 11.42 81.45 33.94A134.6 134.6 0 0 1 233.31 128C226.94 140.21 195 194 128 194m0-112a46 46 0 1 0 46 46a46.06 46.06 0 0 0-46-46m0 80a34 34 0 1 1 34-34a34 34 0 0 1-34 34"/></svg>
+                    </a>
+                    <a href="javascript:void(0);" class="eye_closed">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 256 256"><path fill="currentColor" d="M52.44 36a6 6 0 0 0-8.88 8l20.88 23c-37.28 21.9-53.23 57-53.92 58.57a6 6 0 0 0 0 4.88c.34.77 8.66 19.22 27.24 37.8C55 185.47 84.62 206 128 206a124.9 124.9 0 0 0 52.57-11.25l23 25.29a6 6 0 0 0 8.88-8.08Zm48.62 71.32l45 49.52a34 34 0 0 1-45-49.52M128 194c-31.38 0-58.78-11.42-81.45-33.93A134.6 134.6 0 0 1 22.69 128c4.29-8.2 20.1-35.18 50-51.91l20.2 22.21a46 46 0 0 0 61.35 67.48l17.81 19.6A113.5 113.5 0 0 1 128 194m6.4-99.4a6 6 0 0 1 2.25-11.79a46.17 46.17 0 0 1 37.15 40.87a6 6 0 0 1-5.42 6.53h-.56a6 6 0 0 1-6-5.45A34.1 34.1 0 0 0 134.4 94.6m111.08 35.85c-.41.92-10.37 23-32.86 43.12a6 6 0 1 1-8-8.94A134.1 134.1 0 0 0 233.31 128a134.7 134.7 0 0 0-23.86-32.07C186.78 73.42 159.38 62 128 62a120 120 0 0 0-19.69 1.6a6 6 0 1 1-2-11.83A131 131 0 0 1 128 50c43.38 0 73 20.54 90.24 37.76c18.58 18.58 26.9 37 27.24 37.81a6 6 0 0 1 0 4.88"/></svg>
+                    </a>
+                </div>
+                <span class="error_message" id="passwordError"></span>
+            </div>
+            <div class="form_group">
+                <label for="confirmPassword">Confirm Password</label>
+                <div class="relative">
+                    <input type="password" id="confirmPassword" name="confirmPassword">
+                   
+                </div>
+                
+                <span class="error_message" id="confirmPasswordError"></span>
+            </div>
+            <div class="password_length_animation">
+                <span class="weak"></span>
+                <span class="good"></span>
+                <span class="strong"></span>
+            </div>
+            <div class="password_length">
+                <p>Password must contain the following:</p>
+                <ul>
+                    <li id="length" class="invalid">At least 8 characters</li>
+                    <li id="uppercase" class="invalid">At least one uppercase letter</li>
+                    <li id="lowercase" class="invalid">At least one lowercase letter</li>
+                    <li id="number" class="invalid">At least one number</li>
+                    <li id="special" class="invalid">At least one special character (!@#$%^&*)</li>
+                </ul>
+            </div>
+            <div class="form_button_group">
+                <input type="submit" value="Password Look Up" >
+            </div>
+        </div>
+    </form>
+
+
+
+    <script>
+        function themeFormFunction(){
+
+            function showError(field, message) {
+                const formGroup = field.closest('.form_group');
+                if (!formGroup) return;
+
+                let errorEl = formGroup.querySelector('.error_message');
+
+                if (!errorEl) {
+                    errorEl = document.createElement('div');
+                    errorEl.className = 'error_message text-red-500 text-sm mt-1';
+                    formGroup.appendChild(errorEl);
+                }
+
+                errorEl.textContent = message;
+                field.classList.add('border-red-500');
+            }
+
+            function clearError(field) {
+                const formGroup = field.closest('.form_group');
+                const errorEl = formGroup?.querySelector('.error_message');
+
+                if (errorEl) errorEl.remove();
+                field.classList.remove('border-red-500');
+            }
+            
+
+            let allValid = true;
+            let fields = event.target.elements;
+
+            for (let i = 0; i < fields.length; i++) {
+                if(fields[i].value.trim() === ""){                    
+                    console.log(fields[i])
+                    showError(fields[i], `${fields[i].name.charAt(0).toUpperCase() + fields[i].name.slice(1)} field is required.`);
+                    
+                    allValid = false;
+                }else{
+                    fields[i].onfocus = function() {
+                        clearError(fields[i]);
+                    };
+                    clearError(fields[i]);
+                }
+            } 
+
+            if(allValid) {
+                validateEmail();
+                alert('Form submitted!');
+            }
+
+        }
+        function themeLoginPassword() {
+          let password = document.getElementById('password');
+          let confirmPassword = document.getElementById('confirmPassword');
+          let password_length_animation = document.querySelectorAll('.password_length_animation span');
+        
+          
+            
+            if (!password.value || !confirmPassword.value) {
+                alert('Password fields cannot be empty!');
+                return false;
+            }
+
+            if (password.value !== confirmPassword.value) {
+                alert('Passwords do not match!');
+                return false;
+            }
+            passwordValue = password.value;
+
+           if (!passwordValue || passwordValue.length < 8) {
+                alert('Password must be at least 8 characters');
+
+                password_length_animation.forEach(el =>
+                    el.classList.remove('weak', 'good', 'strong')
+                );
+
+                password_length_animation[0].classList.add('weak');
+
+                return false;
+            } else if(!/[A-Z]/.test(passwordValue)){
+                alert('At least one uppercase letter');
+                password_length_animation.forEach(el =>
+                    el.classList.remove('weak', 'good', 'strong')
+                );
+                password_length_animation[0].classList.add('weak');
+                return false;
+            } else if(!/[a-z]/.test(passwordValue)) {
+                alert('At least one lowercase letter');
+                password_length_animation.forEach(el =>
+                    el.classList.remove('weak', 'good', 'strong')
+                );
+                password_length_animation[0].classList.add('good');
+                password_length_animation[1].classList.add('good');
+                return false;
+            } else if(!/[0-9]/.test(passwordValue)) {
+                alert('At least one number');
+                password_length_animation.forEach(el =>
+                    el.classList.remove('weak', 'good', 'strong')
+                );
+                password_length_animation[0].classList.add('good');
+                password_length_animation[1].classList.add('good');
+                return false;
+            } else if(!/[!@#$%^&*]/.test(passwordValue)) {
+                alert('At least one special character (!@#$%^&*)');
+                password_length_animation.forEach(el =>
+                    el.classList.remove('weak', 'good', 'strong')
+                );
+                password_length_animation[0].classList.add('strong');
+                password_length_animation[1].classList.add('strong');
+                password_length_animation[2].classList.add('strong');
+                return false;
+            } else{
+                password_length_animation.forEach(el =>
+                    el.classList.remove('weak', 'good', 'strong')
+                );
+                
+                alert('Password is strong!');
+                
+                return true;
+            }
+            return true;
+        }
+        document.querySelector('form').addEventListener('submit', function (e) {
+            if (!themeLoginPassword()) {
+                e.preventDefault();
+            }
+        });
+          let eye_open = document.querySelector('.eye_open');
+          let eye_closed = document.querySelector('.eye_closed');
+          eye_open.addEventListener('click', function() {
+            let passwordField = document.querySelectorAll('.form_group input');
+            passwordField.forEach(field => {
+                if (field.type === 'password') {
+                    field.type = 'text';
+                    eye_open.style.display = 'none';
+                    eye_closed.style.display = 'block';
+                } else {
+                    passwordField.type = 'password';
+                    eye_open.style.display = 'block';
+                    eye_closed.style.display = 'none';
+                }
+            });
+          });
+          eye_closed.addEventListener('click', function() {
+            let passwordField = document.querySelectorAll('.form_group input');
+            passwordField.forEach(field => {
+                if (field.type === 'text') {
+                    field.type = 'password';
+                    eye_open.style.display = 'block';
+                    eye_closed.style.display = 'none';
+                } else {
+                    field.type = 'text';
+                    eye_open.style.display = 'none';
+                    eye_closed.style.display = 'block';
+                }
+
+            });
+          });
+        
+
+
+    </script>
+</body>
+</html>

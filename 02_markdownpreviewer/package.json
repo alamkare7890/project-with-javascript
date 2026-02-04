@@ -1,0 +1,22 @@
+{
+  "name": "02_markdownpreviewer",
+  "version": "1.0.0",
+  "description": "a markdown previwer",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "Github",
+    "Git",
+    "Gitlab",
+    "Markdown"
+  ],
+  "author": "Masum Alam",
+  "license": "ISC",
+  "dependencies": {
+    "@tailwindcss/cli": "^4.1.18",
+    "marked": "^17.0.1",
+    "tailwindcss": "^4.1.18"
+  }
+}

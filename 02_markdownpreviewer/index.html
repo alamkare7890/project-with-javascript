@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Markdown Previewer</title>
+    <link href="src/output.css" rel="stylesheet">
+</head>
+<body class="p-4">
+    <div class="flex gap-4">
+        <div class="w-1/2">
+            <div class="tool_bar">
+                <div class="heading_wrapper">
+                    <h3 class="text-center font-bold">Markdown Input</h3> 
+                </div>
+                <button id="clearButton"  class="clear_button clear_button_main">Clear</button>
+                <button id="boldButton" onclick="wrapTextarea('**')" class="clear_button bold_button">Bold</button>
+                <button id="italicButton" class="clear_button italic_button" onclick="wrapTextarea('*')">Italic</button>
+                <div class="heading_dropdown">
+                    <select name="" id="headingSelect" class="heading_select">
+                        <option value="#">H1</option>
+                        <option value="##">H2</option>
+                        <option value="###">H3</option>
+                        <option value="####">H4</option>
+                        <option value="#####">H5</option>
+                        <option value="######">H6</option>
+                    </select>
+                </div>
+            </div>
+            <textarea name="markdown-input" contenteditable="true" class="markdown_preview" id="markdown-input"></textarea>
+        </div>
+        <div class="w-1/2">
+            <div class="tool_bar">
+                <div class="heading_wrapper">
+                    <h3 class="text-center font-bold">Markdown Output</h3>
+                </div>
+                <button id="copyButton" class="clear_button copy_button">Copy</button>
+            </div>
+            <div contenteditable="true" readonly id="markdown-preview"></div>
+        </div>
+    </div>
+  <script src="https://cdn.jsdelivr.net/npm/marked/lib/marked.umd.js"></script>
+
+    <script>
+        const markdownInput = document.getElementById('markdown-input');
+        const markdownPreview = document.getElementById('markdown-preview');
+        function updatePreview() {
+            markdownPreview.innerHTML = marked.parse(markdownInput.value);
+        }
+        markdownInput.addEventListener('input', updatePreview);
+        updatePreview();
+
+        let headingSelect = document.getElementById('headingSelect');
+        let italicButton = document.getElementById('italicButton');
+        let boldButton = document.getElementById('boldButton');
+        let clearButton = document.getElementById('clearButton');
+
+        clearButton.addEventListener('click', function(){
+            markdownInput.value = "";
+            updatePreview();
+        })
+
+        function wrapTextarea(marker) {
+            const ta = document.getElementById("markdown-input");
+            const start = ta.selectionStart;
+            const end = ta.selectionEnd;
+
+            if (start === end) return alert("Select some text first");
+
+            const before = ta.value.slice(0, start);
+            const selected = ta.value.slice(start, end);
+            const after = ta.value.slice(end);
+
+            ta.value = before + marker + selected + marker + after;
+
+            ta.focus();
+            ta.setSelectionRange(start + marker.length, end + marker.length);
+            updatePreview();
+        }
+
+        function wrapHeading(marker) {
+            const ta = document.getElementById("markdown-input");
+            const start = ta.selectionStart;
+            const end = ta.selectionEnd;
+
+            if (start === end) return alert("Select some text first");
+
+            const before = ta.value.slice(0, start);
+            const selected = ta.value.slice(start, end);
+            const after = ta.value.slice(end);
+
+            ta.value = before + marker + " " + selected;
+
+            ta.focus();
+            ta.setSelectionRange(start + marker.length, end + marker.length);
+            updatePreview();
+        }
+
+        headingSelect.addEventListener('change', function (e) {            
+            wrapHeading(e.target.value);
+        });
+
+        const copyButton = document.getElementById('copyButton');
+
+        copyButton.addEventListener('click', () => {
+            const text = markdownPreview.innerHTML; // or innerHTML if needed
+
+            navigator.clipboard.writeText(text).then(() => {
+                copyButton.innerText = 'Copied ✔';
+                setTimeout(() => {
+                    copyButton.innerText = 'Copy';
+                }, 2000);
+            }).catch(err => {
+                console.error('Copy failed:', err);
+            });
+        });
+    </script>
+    
+</body>
+</html>
