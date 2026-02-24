@@ -1,0 +1,25 @@
+{
+  "name": "03_recipefinder",
+  "version": "1.0.0",
+  "description": "a recipe finder application",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "Recipe",
+    "Finder",
+    "Recipe",
+    "Book",
+    "Reciper",
+    "Api",
+    "Api",
+    "Perfomance"
+  ],
+  "author": "Masum Alam",
+  "license": "ISC",
+  "dependencies": {
+    "@tailwindcss/cli": "^4.1.18",
+    "tailwindcss": "^4.1.18"
+  }
+}

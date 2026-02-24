@@ -1,0 +1,82 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="src/output.css" rel="stylesheet">
+</head>
+<body>
+    <div id="app" class="min-h-screen flex flex-col">
+        <header class="bg-gray-800 text-white p-4">
+        <h1 class="text-2xl font-bold">Recipe Finder</h1>
+        </header>
+        <main class="flex-grow p-4">
+        <div class="mb-4">
+            <input type="text" id="ingredientInput" placeholder="Enter an ingredient" class="w-full p-2 border border-gray-300 rounded">
+        </div>
+        <div id="results" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div class="card_box">
+                <div class="featured_image">
+                    <img src="https://www.themealdb.com/images/media/meals/73o3vq1765317873.jpg" alt="">
+                </div>
+                <div class="card_content">
+                    <h3>Callaloo and SaltFish</h3>
+                    <p>Soak salted fish in water overnight. Next, heat salted fish in water on stove until water boils. You should see a foam on top. Remove from heat and drain. Set aside and shred salted fish once it cools.\r\nCook bacon in skillet over medium heat until crispy. Remove bacon from heat and drain the majority of the bacon grease, leaving about 1 tablespoon in the skillet. \r\nAdd yellow onion, green onion, scotch bonnet pepper, and garlic to the skillet and stir. Cook for about 2 minutes or until onions soften. Add salted fish to skillet and stir. Cook for about a minute. \r\nNext, add callaloo, roma tomatoes, thyme, and black pepper. Stir to combine and cook until heated through, about 2 minutes.\r\nEnjoy </p>
+                    <div class="mini_box_wrapper">
+                        <div class="mini_box ingredient_box">
+                            <span>Salt Cod</span>
+                            <span>Bacon</span>
+                            <span>Callaloo</span>
+                        </div>
+                        <div class="mini_box measurement_box">
+                            <span>1/2 lb</span>
+                            <span>4</span>
+                            <span>500g</span>
+                            <span>1 chopped</span>
+                        </div>
+                    </div>
+                    <a href="https://www.youtube.com/watch?v=n1fRCk-zTRM" class="view_on_youtube">View On Youtube</a>
+                </div>
+            </div>
+        </div>
+        </main>
+        <footer class="bg-gray-200 text-center p-4">
+        &copy; 2026 Recipe Finder
+        </footer>
+    </div>
+    <script>
+        let ingredientInput = document.getElementById('ingredientInput');
+        let userSearchTextArray = [];
+        async function getData(userTextValue) {
+            const apiUrl = `https://www.themealdb.com/api/json/v1/1/search.php?s=${userTextValue}`;
+            try {
+                const response = await fetch(apiUrl);
+                if (!response.ok) {
+                throw new Error(`Response status: ${response.status}`);
+                }
+
+                const result = await response.json();
+                //console.log(result.meals);
+                const mealNames = result.meals.map(function(meal) {
+                    userSearchTextArray.push(meal);
+                });
+                
+
+
+            } catch (error) {
+                console.error(error.message);
+            }
+        }
+        
+
+        ingredientInput.addEventListener('change', async function (e) {
+            const dataO = await getData(e.target.value);
+        });
+        console.log(userSearchTextArray);
+        
+
+
+        //Arrabiata
+    </script>
+</body>
+</html>
